@@ -35,11 +35,20 @@
 
 ## Codex 安装
 
-将仓库目录放入项目级 `.agents/skills/professional-writing/`，或用户级 `$HOME/.agents/skills/professional-writing/`。重启或重新加载会话后测试触发。
+将仓库目录放入项目级 `.agents/skills/professional-writing/`，或用户级 `$HOME/.agents/skills/professional-writing/`。Windows 用户可在仓库根目录运行：
+
+```powershell
+.\scripts\install_codex.ps1 -Scope user
+```
 
 ## ChatGPT 使用
 
-ChatGPT 与 Codex 的技能加载机制并不等同。本仓库提供可移植的 ChatGPT 适配包，但推送 GitHub 不会自动安装到 ChatGPT。请参考 `adapters/chatgpt/CHATGPT_SETUP.md`。
+ChatGPT 与 Codex 的技能加载机制并不等同。本仓库提供可移植的 ChatGPT 适配包；仓库更新不会自动同步到 ChatGPT Project。
+
+1. 打开 `adapters/chatgpt/CHATGPT_SETUP.md`。
+2. 将 `adapters/chatgpt/PROFESSIONAL_WRITING_ORCHESTRATOR.md` 作为项目指令。
+3. 上传 `shared/` 和所需 `skills/` 文件作为项目知识文件。
+4. 使用 `adapters/chatgpt/STARTER_PROMPTS.md` 发起任务。
 
 ## 运行测试
 
@@ -47,4 +56,6 @@ ChatGPT 与 Codex 的技能加载机制并不等同。本仓库提供可移植�
 python scripts/validate_skill_repo.py
 ```
 
-当前版本：0.1.0。原创内容采用 MIT License；第三方项目仅作方法论参考。
+## 版本与许可
+
+当前版本：`0.1.0`。原创内容采用 MIT License；第三方参考资源说明见 `THIRD_PARTY_NOTICES.md`。
