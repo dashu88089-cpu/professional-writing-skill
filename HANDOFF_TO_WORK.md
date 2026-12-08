@@ -1,78 +1,53 @@
-# Professional Writing Skill 项目交接文档
+# Professional Writing Skill 项目交接
 
-- 项目版本：v0.1.0
-- 当前仓库：https://github.com/dashu88089-cpu/professional-writing-skill
-- 仓库可见性：Public
+- 仓库：https://github.com/dashu88089-cpu/professional-writing-skill
 - 默认分支：main
-- 状态：首版 36 个文件已发布到 GitHub；自动结构检查已通过。Codex 本机安装、ChatGPT Project 导入及五个真实项目端到端回归仍待验证。
+- 最新代码版本：v0.2.0（新增 Enterprise Product Innovation）
+- 当前状态：新 Skill 文件和总控路由已提交；仍需执行远端结构检查、Codex/ChatGPT实际加载验证和真实项目回归。
 
-## 一、项目目标与范围
-建设面向政府部门、国有企业及大型企业数字化项目的专业材料生产 Skill。目标部署为 ChatGPT 与 Codex 双端使用。本期只建设专业材料写作；即梦/Seedance 视频创作留作后续独立 Skill。
+## 用户目标
+建设双端可用的专业材料 Skill 仓库，服务政府、国企及大型企业数字化项目。表达正式、专业、准确、凝练；现有系统升级区分保留/优化/新建/集成；复杂任务推进到完整交付；领导汇报适度使用四六句；用户要求界面图时按文生图要求逐页独立生成，不用HTML/CSS冒充真实UI。
 
-## 二、用户已确认的关键要求
-- 项目名称：Professional Writing Skill；独立 GitHub 仓库。
-- 组织形式：Agent Skills 技能包，包含总控与专业子 Skill。
-- 写作风格：正式、专业、准确、凝练，避免口语化、空洞套话和术语堆砌。
-- 现有系统升级必须区分保留、优化、新建、集成。
-- 方案须形成现状问题、建设目标、业务能力、功能设计、架构支撑、实施路径、预期价值的闭环。
-- 领导汇报适度使用四字/六字凝练表达（四六句），不堆砌口号。
-- 复杂任务应持续推进到可用成果，不能只给大纲。
-- 区分事实、推断、假设和建议；不得编造政策、数据、案例或系统现状。
+## 新增模块：Enterprise Product Innovation
+路径：`skills/enterprise-product-innovation/`
 
-## 三、仓库结构
-- `SKILL.md`：总控入口与任务路由。
-- `skills/`：行业研究、政企方案、系统架构、产品设计、领导汇报、正式材料、专业审校、文档交付八个子 Skill。
-- `shared/`：统一写作规则、风格配置、术语、质量标准、来源核验。
-- `templates/`：建设方案、架构、功能规格、PPT、正式报告模板。
-- `tests/`：五个项目回归场景、评测量表、回归检查、构建报告。
-- `scripts/`：Codex PowerShell/Bash 安装脚本和结构校验脚本。
-- `adapters/chatgpt/`：ChatGPT 项目配置说明、总控指令、启动提示词。
-- `HANDOFF_TO_WORK.md`：本交接文档。
+六阶段工作流：
+1. 政策与业务要求解析；
+2. 公司现有产品能力盘点；
+3. 政策/业务要求与产品能力映射；
+4. AI应用拓展设计；
+5. 产品方案、功能和界面设计；
+6. 客户汇报PPT。
 
-## 四、质量标准
-总分 100：业务理解 20、专业深度 20、逻辑完整 20、事实准确 15、表达质量 15、交付质量 10。85 分合格。P0/P1 未关闭不得通过；关键事实造假、核心需求遗漏、重大业务/架构矛盾一票否决。
+关键文件：
+- `SKILL.md`：总控流程与路由；
+- `references/policy-requirements-analysis.md`：政策条款拆解；
+- `references/product-capability-inventory.md`：产品能力台账与成熟度；
+- `references/capability-mapping.md`：要求—能力映射；
+- `references/ai-application-design.md`：AI场景设计；
+- `references/product-solution-and-ui.md`：产品功能及界面规格；
+- `references/customer-presentation.md`：客户汇报PPT；
+- `references/acceptance-checklist.md`：质量验收；
+- `templates/`：映射表、能力台账、AI场景卡；
+- `tests/enterprise-product-innovation-cases.md`：五组回归测试。
 
-## 五、已完成与发布状态
-- [x] 总控 Skill 与 8 个专业子 Skill。
-- [x] 共享规则、风格配置、术语和来源核验规范。
-- [x] 5 套材料模板。
-- [x] ChatGPT 适配说明和提示词。
-- [x] Codex 安装脚本。
-- [x] 结构检查脚本和五组真实项目回归测试定义。
-- [x] MIT License 与第三方资源声明。
-- [x] GitHub 公共仓库创建并填充首版文件。
-- [x] README、SKILL、LICENSE、共享规范、模板、脚本、测试及八个子 Skill 已发布。
-- [ ] Codex 用户本机安装和真实调用验证。
-- [ ] ChatGPT Project 实际导入与调用验证。
-- [ ] 惠州交通运输局、港口防台风、中远海运汽车船、公路安全监测、领导汇报五组真实项目端到端回归评分。
-- [ ] GitHub Release v0.1.0 创建（本次发布先完成分支文件提交，Release 尚未验证创建）。
+## 重要规则
+公司产品能力必须有用户提供的产品资料或正式产品证据。成熟度分为已交付、可配置、可集成、需改造、需新建、待确认。未有证据不能宣称已具备。AI场景必须说明业务问题、角色、触发、输入、模型/知识/工具、处理、输出、人工确认、权限、兜底、指标和前置条件。
 
-注意：仓库内容已推送，但未完成真实客户端测试；不能把结构检查通过说成专业能力验收通过。
+## 已完成
+- 新增企业产品创新 Skill 主文件及六阶段参考规范。
+- 新增政策—产品映射、AI场景卡、产品能力盘点模板。
+- 新增五组回归测试。
+- 更新根目录总控路由、README、CHANGELOG、交接文档。
 
-## 六、Codex 安装
-Windows 用户下载仓库 ZIP 后解压，在仓库目录打开 PowerShell，执行：
+## 待完成
+- [ ] 重新核验 GitHub main 分支文件树和全部文件。
+- [ ] 运行/修复结构校验脚本，确保新 Skill 被校验器覆盖。
+- [ ] 更新 v0.2.0 版本发布说明并创建 GitHub Release。
+- [ ] 在 Codex 客户端安装并验证总控和新子 Skill。
+- [ ] 在 ChatGPT Project 导入适配文件并验证。
+- [ ] 使用真实政策文件和公司产品资料执行 EPI-01 至 EPI-05。
+- [ ] 依据100分量表评分，85分以上且无P0/P1后验收。
 
-```powershell
-.\scripts\install_codex.ps1 -Scope user
-```
-
-默认安装到 `%USERPROFILE%\\.agents\\skills\\professional-writing\\`。如提示已有安装，先备份旧目录再升级。重新加载 Codex 后输入：
-
-```text
-请调用 Professional Writing Skill，介绍八个专业子技能，并使用政企解决方案技能设计一份交通运输行业 AI 升级方案。
-```
-
-## 七、ChatGPT 配置
-ChatGPT 与 Codex 加载机制不同，GitHub 更新不会自动同步到 ChatGPT。请参照 `adapters/chatgpt/CHATGPT_SETUP.md`：在专用 Project 中配置 `PROFESSIONAL_WRITING_ORCHESTRATOR.md`，上传 `shared/` 规则及所需子 Skill 和模板。
-
-## 八、后续执行顺序
-1. 运行 `python scripts/validate_skill_repo.py`，核对 GitHub 文件树完整性。
-2. 完成 Codex 本机安装和调用测试，记录版本、安装路径、提示词、输出和问题。
-3. 完成 ChatGPT Project 配置与同题测试。
-4. 优先用惠州交通运输局 AI 升级项目做端到端回归，基于真实会议纪要和现有系统功能资料；再测试其他四个场景。
-5. 按评分表评分，修复 P0/P1，目标 85 分以上。
-6. 创建 GitHub Release `v0.1.0`，并验证 Release 页面与 Source code ZIP。
-7. 根据测试结果迭代 v0.2.0。即梦/Seedance 视频 Skill 作为独立后续项目。
-
-## 九、交接给 Work 的执行指令
-请直接接管本 GitHub 仓库，先检查 main 分支文件树和结构测试，再完成 Codex 实际安装验证、ChatGPT Project 适配验证、五个真实项目回归测试和 v0.1.0 Release。不要重新设计一套新方案，也不要重复输出规划。每项工作必须实际操作并记录证据；无法访问用户本机时明确权限边界，不得声称安装成功。
+## Work 接手指令
+直接检查此仓库 main 分支和新模块，不要重新设计或只输出建议。运行结构校验，修复校验脚本以覆盖新模块；验证文件树；创建 v0.2.0 GitHub Release；随后按 EPI-01 到 EPI-05 执行真实项目回归。若没有公司产品资料，不得编造能力，应列出最低成本的补充资料清单。
