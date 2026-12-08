@@ -1,11 +1,8 @@
-# GitHub 发布说明
+# GitHub 发布记录
 
-仓库由用户授权创建于 `dashu88089-cpu/professional-writing-skill`。
+- Repository: https://github.com/dashu88089-cpu/professional-writing-skill
+- Visibility: Public
+- Default branch: `main`
+- Project version: `v0.1.0`
 
-发布前应确认：
-- 不包含客户机密、个人信息、访问令牌或内部项目原始资料；
-- LICENSE、第三方声明和 README 完整；
-- 自动结构检查通过；
-- 版本号与 CHANGELOG 一致。
-
-本仓库后续更新通过 Git 提交和 Release 管理。
+仓库内容由本地构建的 Professional Writing Skill 源文件发布。发布前检查不应包含客户机密、个人信息或访问令牌。后续更新请先运行 `python scripts/validate_skill_repo.py`，更新 `CHANGELOG.md`，再提交并打版本标签。
