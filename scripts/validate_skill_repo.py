@@ -31,8 +31,8 @@ def main():
         check_skill(root_skill)
 
     skill_files = sorted((ROOT / "skills").glob("*/SKILL.md"))
-    if len(skill_files) < 8:
-        errors.append(f"expected at least 8 child skills, found {len(skill_files)}")
+    if len(skill_files) < 9:
+        errors.append(f"expected at least 9 child skills, found {len(skill_files)}")
     for p in skill_files:
         check_skill(p)
 
@@ -43,21 +43,36 @@ def main():
         "templates/solution-template.md", "templates/architecture-template.md",
         "templates/functional-spec-template.md", "templates/ppt-outline-template.md",
         "tests/test-cases.md", "tests/evaluation-rubric.md",
+        "tests/enterprise-product-innovation-cases.md",
         "adapters/chatgpt/CHATGPT_SETUP.md",
         "adapters/chatgpt/PROFESSIONAL_WRITING_ORCHESTRATOR.md",
+        "skills/enterprise-product-innovation/references/policy-requirements-analysis.md",
+        "skills/enterprise-product-innovation/references/product-capability-inventory.md",
+        "skills/enterprise-product-innovation/references/capability-mapping.md",
+        "skills/enterprise-product-innovation/references/ai-application-design.md",
+        "skills/enterprise-product-innovation/references/product-solution-and-ui.md",
+        "skills/enterprise-product-innovation/references/customer-presentation.md",
+        "skills/enterprise-product-innovation/references/acceptance-checklist.md",
     ]
     for item in required:
         if not (ROOT / item).exists():
             errors.append(f"missing required file: {item}")
 
-    content = (ROOT / "SKILL.md").read_text(encoding="utf-8") if root_skill.exists() else ""
+    content = root_skill.read_text(encoding="utf-8") if root_skill.exists() else ""
     for slug in [
         "industry-research", "government-solution", "system-architecture",
-        "product-design", "leadership-report", "formal-document",
-        "professional-review", "document-delivery"
+        "product-design", "enterprise-product-innovation", "leadership-report",
+        "formal-document", "professional-review", "document-delivery"
     ]:
         if slug not in content:
             errors.append(f"root router missing route: {slug}")
+
+    epi = ROOT / "skills/enterprise-product-innovation/SKILL.md"
+    if epi.exists():
+        epi_text = epi.read_text(encoding="utf-8")
+        for phrase in ["政策与要求解析", "公司现有产品能力盘点", "AI 应用拓展设计", "客户汇报PPT"]:
+            if phrase not in epi_text:
+                errors.append(f"Enterprise Product Innovation missing workflow stage: {phrase}")
 
     print(f"Child skills found: {len(skill_files)}")
     print(f"Required files checked: {len(required)}")
